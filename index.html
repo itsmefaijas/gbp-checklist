@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Business Profile Checklist for small businesses</title>
+  <meta name="description" content="A practical checklist to get your Google Business Profile found on Maps: tick what is done, get a score and the next three things to fix. Free.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top"><h1>Business Profile Checklist</h1></header>
+  <main>
+    <section class="card" aria-live="polite">
+      <label class="field"><span>Business name (for your printout)</span><input id="biz"></label>
+      <p class="big" id="pct"></p><div class="meter"><i id="bar"></i></div>
+      <p id="grade"></p>
+      <h3>Do these next</h3><ol id="next"></ol>
+      <div class="actions"><button type="button" id="print">Print</button><button type="button" id="reset">Clear ticks</button></div>
+    </section>
+    <div id="sections"></div>
+    <p class="muted">Bold items matter most. This checklist is independent advice and is not made by Google.</p>
+  </main>
+  <footer>Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/gbp-checklist">Source on GitHub</a> · MIT</footer>
+  <script src="checklist.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

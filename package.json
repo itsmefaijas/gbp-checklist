@@ -1,0 +1,1 @@
+{ "name": "gbp-checklist", "version": "1.0.0", "description": "Business profile optimisation checklist", "license": "MIT", "author": "Faijas Thacharakkal", "private": true, "main": "checklist.js", "scripts": { "test": "node --test" } }
