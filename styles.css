@@ -100,3 +100,10 @@ footer a{color:var(--blue);font-weight:600}
 .meter{height:14px;background:var(--line);border-radius:999px;overflow:hidden}.meter i{display:block;height:100%;background:var(--blue)}
 .big{font-size:2rem;font-weight:700;color:var(--blue)}
 @media print{.actions{display:none}}
+
+/* v3 features */
+.sec-meter{display:flex;align-items:center;gap:.6rem;margin:-.3rem 0 .6rem;color:var(--muted);font-size:.9rem}
+.sec-meter .meter{flex:1;height:8px}
+.replies .note{margin:.5rem 0}.replies button{margin-top:.3rem}
+#rAskWa{display:inline-flex;align-items:center;padding:.78rem 1.3rem;border-radius:var(--r-sm);background:#25D366;color:#073b1d;font-weight:700;text-decoration:none}
+@media print{.card:has(#dOut),.card:has(#rLink){display:none}}

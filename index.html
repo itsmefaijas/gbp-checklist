@@ -27,6 +27,29 @@
       <div class="actions"><button type="button" id="print">Print</button><button type="button" id="reset">Clear ticks</button></div>
     </section>
     <div id="sections"></div>
+    <section class="card">
+      <h2>Write your description</h2>
+      <p class="muted">Answer a few questions and get a draft. Google allows 750 characters and does not allow phone numbers or links in it.</p>
+      <div class="row"><label class="field"><span>What you are</span><input id="dWhat" placeholder="a family bakery"></label><label class="field"><span>Area</span><input id="dArea" placeholder="Sohar"></label></div>
+      <label class="field"><span>What you sell or do</span><input id="dOffer" placeholder="fresh bread, cakes and party orders"></label>
+      <label class="field"><span>What makes you different</span><input id="dWhy" placeholder="Everything is baked fresh every morning"></label>
+      <div class="row"><label class="field"><span>Open since (year)</span><input id="dSince" inputmode="numeric" placeholder="2015"></label><label class="field"><span>Closing line</span><input id="dCta" placeholder="Order ahead for birthdays and events"></label></div>
+      <textarea id="dOut" rows="4"></textarea>
+      <p class="muted" id="dCount"></p>
+      <div class="actions"><button type="button" id="dCopy">Copy description</button></div>
+    </section>
+    <section class="card">
+      <h2>Reviews made easy</h2>
+      <label class="field"><span>Your Google review link</span><input id="rLink" placeholder="https://g.page/r/…/review">
+        <small>In your profile, choose "Ask for reviews" and copy the link.</small></label>
+      <div class="row"><label class="field"><span>Language</span><select id="rLang"><option value="en">English</option><option value="ar">العربية</option></select></label><label class="field"><span>Customer name (for replies)</span><input id="rName"></label></div>
+      <h3>Ask for a review</h3>
+      <p class="note" id="rAsk"></p>
+      <div class="actions"><button type="button" id="rAskCopy">Copy message</button><a id="rAskWa" target="_blank" rel="noopener">Open in WhatsApp</a></div>
+      <h3>Reply to a review</h3>
+      <div class="replies" id="rReplies"></div>
+      <p class="muted" id="rMsg" role="status"></p>
+    </section>
     <p class="muted">Bold items matter most. This checklist is independent advice and is not made by Google.</p>
   </main>
   <footer>Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/gbp-checklist">Source on GitHub</a> · MIT · <a href="https://github.com/itsmefaijas">More projects</a></footer>

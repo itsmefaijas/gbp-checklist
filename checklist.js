@@ -48,5 +48,56 @@
     var next = items.filter(function (i) { return !done[i.id]; }).sort(function (a, b) { return b.weight - a.weight; }).slice(0, 3);
     return { pct: pct, got: got, max: max, grade: pct >= 85 ? 'Strong' : pct >= 60 ? 'Good start' : pct >= 30 ? 'Needs work' : 'Just starting', next: next };
   }
-  return { SECTIONS: SECTIONS, all: all, score: score };
+
+  /** Progress per section: { id: { pct, done, total } } */
+  function sections(done) {
+    var out = {};
+    SECTIONS.forEach(function (sec) {
+      var max = 0, got = 0, n = 0;
+      sec.items.forEach(function (i) { max += i[1]; if (done[i[0]]) { got += i[1]; n++; } });
+      out[sec.id] = { pct: Math.round(got / max * 100), done: n, total: sec.items.length };
+    });
+    return out;
+  }
+
+  var DESC_LIMIT = 750;
+  /** Draft a profile description from a few answers. Returns { text, length, over }. */
+  function describe(o) {
+    o = o || {};
+    var parts = [];
+    if (o.what) parts.push((o.name ? o.name + ' is ' : 'We are ') + o.what.replace(/\.$/, '') + (o.area ? ' in ' + o.area.replace(/\.$/, '') : '') + '.');
+    if (o.offer) parts.push('We offer ' + o.offer.replace(/\.$/, '') + '.');
+    if (o.why) parts.push(o.why.replace(/\.$/, '') + '.');
+    if (o.since) parts.push('Serving customers since ' + o.since + '.');
+    if (o.cta) parts.push(o.cta.replace(/\.$/, '') + '.');
+    var text = parts.join(' ').replace(/https?:\/\/\S+/g, '').replace(/\+?\d[\d\s-]{6,}\d/g, '').replace(/\s{2,}/g, ' ').trim();
+    return { text: text, length: text.length, over: text.length > DESC_LIMIT };
+  }
+
+  /** Ready replies to reviews. {name} becomes the reviewer's name. */
+  var REPLIES = {
+    en: {
+      good: 'Thank you so much, {name}! We are happy you enjoyed your visit and hope to see you again soon.',
+      okay: 'Thank you for your feedback, {name}. We are always working to do better, and we hope your next visit is even better.',
+      bad: 'Dear {name}, we are sorry your visit did not go well. Please message us so we can understand what happened and put it right.'
+    },
+    ar: {
+      good: 'شكرًا جزيلًا {name}! يسعدنا أن زيارتك نالت إعجابك، ونتطلع لرؤيتك مرة أخرى قريبًا.',
+      okay: 'شكرًا على ملاحظاتك {name}. نعمل دائمًا على التحسن، ونتمنى أن تكون زيارتك القادمة أفضل.',
+      bad: 'عزيزنا {name}، نأسف لأن زيارتك لم تكن كما ينبغي. يرجى مراسلتنا لنفهم ما حدث ونصلحه.'
+    }
+  };
+  function reply(kind, lang, name) {
+    var t = (REPLIES[lang] || REPLIES.en)[kind] || REPLIES.en.good;
+    return t.replace('{name}', name || (lang === 'ar' ? 'عميلنا العزيز' : 'there')).replace(' there!', '!').replace('Dear there,', 'Hello,');
+  }
+
+  /** WhatsApp-ready message asking a customer for a review. */
+  function reviewRequest(biz, link, lang) {
+    var safe = /^https:\/\/\S+$/.test(link || '') ? link : '';
+    if (lang === 'ar') return 'شكرًا لاختيارك ' + (biz || 'متجرنا') + '! إذا أعجبتك الخدمة، يسعدنا أن تترك لنا تقييمًا قصيرًا على جوجل' + (safe ? ': ' + safe : '.') ;
+    return 'Thank you for choosing ' + (biz || 'us') + '! If you liked our service, a short Google review would mean a lot to us' + (safe ? ': ' + safe : '.');
+  }
+
+  return { SECTIONS: SECTIONS, all: all, score: score, sections: sections, describe: describe, DESC_LIMIT: DESC_LIMIT, REPLIES: REPLIES, reply: reply, reviewRequest: reviewRequest };
 });
